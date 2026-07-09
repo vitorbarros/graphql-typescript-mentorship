@@ -1,0 +1,49 @@
+body {
+  background: #eef2f7;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 32px;
+}
+
+app-card {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.panel {
+  align-items: center;
+  border-top: 1px solid #d8dee9;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+select {
+  border: 1px solid #9aa4b2;
+  border-radius: 6px;
+  font: inherit;
+  min-height: 38px;
+  padding: 0 10px;
+}
+
+.muted {
+  color: #526173;
+}
+
+.error {
+  color: #b42318;
+  font-weight: 700;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "mini-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Final capstone reference for the learning plan",
+  "workspaces": [
+    "api",
+    "web",
+    "design-system"
+  ],
+  "scripts": {
+    "api": "npm --workspace api run dev",
+    "web": "npm --workspace web run dev",
+    "design-system": "npm --workspace design-system run start",
+    "typecheck": "npm --workspace api run typecheck && npm --workspace web run typecheck"
+  }
+}

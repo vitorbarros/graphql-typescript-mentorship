@@ -1,0 +1,61 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stencil Components Reference</title>
+    <script type="module" src="/build/learningcomponents.esm.js"></script>
+    <script nomodule src="/build/learningcomponents.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+        max-width: 880px;
+      }
+
+      section {
+        margin-bottom: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Stencil Components Reference</h1>
+
+    <section>
+      <app-button label="Save order" variant="primary"></app-button>
+      <app-button label="Cancel" variant="secondary"></app-button>
+      <app-button label="Disabled" disabled></app-button>
+    </section>
+
+    <section>
+      <app-input label="Customer name" placeholder="Type a name"></app-input>
+      <p id="input-output">Waiting for input...</p>
+    </section>
+
+    <section>
+      <app-card>
+        <span slot="header">Reusable card</span>
+        <p>Named slots let consumers decide what content goes into each region.</p>
+        <button slot="footer">Plain HTML action</button>
+      </app-card>
+    </section>
+
+    <section>
+      <app-button id="open-modal" label="Open modal"></app-button>
+      <app-modal modal-title="Stencil modal">
+        This modal uses @State internally and exposes @Method functions for consumers.
+      </app-modal>
+    </section>
+
+    <script>
+      const input = document.querySelector('app-input');
+      const output = document.querySelector('#input-output');
+      input.addEventListener('valueChanged', (event) => {
+        output.textContent = `Current value: ${event.detail}`;
+      });
+
+      const modal = document.querySelector('app-modal');
+      document.querySelector('#open-modal').addEventListener('click', () => modal.open());
+    </script>
+  </body>
+</html>

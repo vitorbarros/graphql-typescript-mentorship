@@ -1,11 +1,37 @@
+# TypeScript Basics
+
+This folder is the reference implementation for the TypeScript phase of the learning plan.
+Each task is intentionally small and heavily commented so the developer can read it as a guide.
+
 ## How to run the code
 
-To execute and validate your TypeScript code locally, follow these steps based on the **local setup** provided in the learning plan:
+```bash
+cd 01-typescript-basics
+npm install
+npm run typecheck
+npm run task1
+npm run task2
+npm run task3
+npm run task4
+```
 
-1.  **Install Dependencies:** Ensure you have installed the necessary packages by running `npm install typescript ts-node @types/node --save-dev` in your project folder (`01-typescript-basics`).
-2.  **Execute via ts-node (Fastest):** To run your code directly in the terminal and see `console.log` outputs without generating extra files, use the command:
-    `npx ts-node src/task1.ts`
-3. Validate the output in the terminal to ensure your code behaves as expected.
+## Verify locally
+
+```bash
+npm test
+```
+
+`npm test` runs `tsc --noEmit`, which checks all TypeScript files without creating build output.
+
+`task4` performs a real network request to demonstrate a typed fetch helper. If you are offline,
+the helper should return a typed `NETWORK_ERROR` instead of throwing.
+
+## Tasks implemented
+
+- Task 1: `User`, `Product`, and `Order` types, formatting helpers, and validation.
+- Task 2: Generic `ApiResponse<T>` with success/error states and type narrowing.
+- Task 3: Strict TypeScript cart-total calculator without `any`.
+- Task 4: Reusable typed fetch helper returning `Promise<ApiResponse<T>>`.
 
 ***
 

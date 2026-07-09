@@ -1,0 +1,24 @@
+{
+  "name": "05-apollo-federation",
+  "version": "1.0.0",
+  "description": "Apollo Federation subgraph reference",
+  "type": "module",
+  "scripts": {
+    "users": "tsx users-subgraph/src/server.ts",
+    "products": "tsx products-subgraph/src/server.ts",
+    "orders": "tsx orders-subgraph/src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.1",
+    "@apollo/subgraph": "^2.14.2",
+    "graphql-tag": "^2.12.6",
+    "graphql": "^16.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.10",
+    "tsx": "^4.20.3",
+    "typescript": "^5.7.3"
+  }
+}

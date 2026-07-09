@@ -1,0 +1,21 @@
+{
+  "name": "03-graphql-server",
+  "version": "1.0.0",
+  "description": "GraphQL fundamentals and Apollo Server reference",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.1",
+    "graphql": "^16.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.10",
+    "tsx": "^4.20.3",
+    "typescript": "^5.7.3"
+  }
+}

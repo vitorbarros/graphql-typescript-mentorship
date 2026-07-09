@@ -1,4 +1,5 @@
-// User type
+// Task 1: typed domain models, formatting helpers, and validation.
+// Keep domain types small and explicit. Later GraphQL schemas will mirror these shapes.
 type User = {
     id: string;
     name: string;
@@ -10,7 +11,6 @@ function getUserDisplayName(user: User): string {
     return user.email ? `${user.name} <${user.email}>` : user.name;
 }
 
-// Product type
 type Product = {
     id: string;
     description: string;
@@ -21,7 +21,6 @@ function getProductDisplayName(product: Product): string {
     return `${product.id} - ${product.description}`;
 }
 
-// Order Detail (Single item in the order)
 type OrderDetail = {
     product: Product;
     quantity: number;
@@ -31,10 +30,10 @@ type OrderDetail = {
 };
 
 function getOrderDetailDisplayName(orderDetail: OrderDetail): string {
-    return `${getProductDisplayName(orderDetail.product)} x${orderDetail.quantity} ($${orderDetail.perUnitPrice.toFixed(2)} each) ${orderDetail.discount ? `- $${orderDetail.discount.toFixed(2)} discount` : ''} - Total: $${orderDetail.total.toFixed(2)}`;
+    const discountText = orderDetail.discount ? ` - $${orderDetail.discount.toFixed(2)} discount` : '';
+    return `${getProductDisplayName(orderDetail.product)} x${orderDetail.quantity} ($${orderDetail.perUnitPrice.toFixed(2)} each)${discountText} - Total: $${orderDetail.total.toFixed(2)}`;
 }
 
-// Order type
 type Order = {
     id: string;
     user: User;
@@ -43,7 +42,6 @@ type Order = {
 };
 
 function getOrderDisplayName(order: Order): string {
-    // give me a function to display the user, the list of details, and the grand total:
     let orderSummary = `Order #${order.id} for ${getUserDisplayName(order.user)}\n`;
     order.details.forEach((orderDetail) => {
         orderSummary += `${getOrderDetailDisplayName(orderDetail)}\n`;
@@ -52,13 +50,77 @@ function getOrderDisplayName(order: Order): string {
     return orderSummary;
 }
 
+function requireText(value: string, fieldName: string): string {
+    if (value.trim().length === 0) {
+        throw new Error(`${fieldName} is required`);
+    }
+
+    return value;
+}
+
+function validateUser(user: User): void {
+    requireText(user.id, 'User id');
+    requireText(user.name, 'User name');
+}
+
+function validateProduct(product: Product): void {
+    requireText(product.id, 'Product id');
+    requireText(product.description, 'Product description');
+
+    if (product.price <= 0) {
+        throw new Error('Product price must be greater than zero');
+    }
+}
+
+function createOrderDetail(product: Product, quantity: number, discount = 0): OrderDetail {
+    validateProduct(product);
+
+    if (quantity <= 0) {
+        throw new Error('Quantity must be greater than zero');
+    }
+
+    if (discount < 0) {
+        throw new Error('Discount cannot be negative');
+    }
+
+    const total = quantity * product.price - discount;
+
+    if (total < 0) {
+        throw new Error('Discount cannot be greater than the item total');
+    }
+
+    const detail: OrderDetail = {
+        product,
+        quantity,
+        perUnitPrice: product.price,
+        total,
+    };
+
+    if (discount > 0) {
+        detail.discount = discount;
+    }
+
+    return detail;
+}
+
+function createOrder(id: string, user: User): Order {
+    validateUser(user);
+
+    return {
+        id: requireText(id, 'Order id'),
+        user,
+        details: [],
+        total: 0,
+    };
+}
+
 function addDetailToOrder(order: Order, orderDetail: OrderDetail): void {
     order.details.push(orderDetail);
     order.total += orderDetail.total;
 }
 
 
-// Testing out code - create a full order and output steps with logs
+// Small runnable example. Mentors can ask the developer to change values and predict the output.
 const customer: User = {
     id: "00001",
     name: "John Doe",
@@ -81,34 +143,17 @@ const product2: Product = {
 };
 console.log('Created product: ', getProductDisplayName(product2));
 
-const order: Order = {
-    id: "00001",
-    user: customer,
-    details: [],
-    total: 0,
-}
+const order = createOrder("00001", customer);
 console.log('Created empty cart for order: ', getOrderDisplayName(order));
 
-const orderDetail1: OrderDetail = {
-    product: product1,
-    quantity: 2,
-    perUnitPrice: product1.price,
-    discount: 1,
-    total: 2 * product1.price - 1
-};
+const orderDetail1 = createOrderDetail(product1, 2, 1);
 console.log('Created order detail: ', getOrderDetailDisplayName(orderDetail1));
 
 addDetailToOrder(order, orderDetail1);
 console.log('Added element to cart. Updated order: ', getOrderDisplayName(order));
 
-const orderDetail2: OrderDetail = {
-    product: product2,
-    quantity: 1,
-    perUnitPrice: product2.price,
-    total: 1 * product2.price
-};
+const orderDetail2 = createOrderDetail(product2, 1);
 console.log('Created order detail: ', getOrderDetailDisplayName(orderDetail2));
 
 addDetailToOrder(order, orderDetail2);
 console.log('Added element to cart. Updated order: ', getOrderDisplayName(order));
-
